@@ -1,4 +1,6 @@
-export const dishes = [
+import type { Dish, Category } from '../types/restaurant'
+
+export const dishes: Dish[] = [
   {
     id: 1,
     name: 'Hamburguesa Clásica',
@@ -145,7 +147,7 @@ export const dishes = [
   }
 ];
 
-export const categories = [
+export const categories: Category[] = [
   { id: 'todos', name: 'Todos' },
   { id: 'hamburguesas', name: 'Hamburguesas' },
   { id: 'parrilladas', name: 'Parrilladas' },
