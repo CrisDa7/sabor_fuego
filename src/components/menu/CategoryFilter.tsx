@@ -1,6 +1,13 @@
+import type { CategoryFilter as CategoryFilterType } from '../../types/restaurant';
+
+interface CategoryFilterProps {
+  selectedCategory: CategoryFilterType;
+  onSelectCategory: (category: CategoryFilterType) => void;
+}
+
 import { categories } from '../../data/dishes';
 
-const CategoryFilter = ({ selectedCategory, onSelectCategory }) => {
+const CategoryFilter = ({ selectedCategory, onSelectCategory }: CategoryFilterProps) => {
   return (
     <div className="flex flex-wrap gap-2">
       {categories.map((category) => (

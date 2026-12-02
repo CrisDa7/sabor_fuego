@@ -1,4 +1,21 @@
-export const config = {
+interface RestaurantConfig {
+  whatsapp: {
+    number: string;
+    enabled: boolean;
+  };
+  contact: {
+    email: string;
+    phone: string;
+    address: string;
+  };
+  hours: {
+    weekdays: string;
+    saturday: string;
+    sunday: string;
+  };
+}
+
+export const config: RestaurantConfig = {
   whatsapp: {
     number: '', // Dejar vacío para desactivar. Formato: '1234567890' (sin + ni espacios)
     enabled: false // Cambiar a true cuando se configure un número real

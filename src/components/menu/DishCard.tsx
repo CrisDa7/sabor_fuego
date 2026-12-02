@@ -1,12 +1,23 @@
+import type { MouseEvent } from 'react';
+import type { Dish } from '../../types/restaurant';
+
+interface DishCardProps {
+  dish: Dish;
+  onViewDetails: (dish: Dish) => void;
+  addToCart: (dish: Dish) => void;
+  toggleFavorite: (dishId: number) => void;
+  isFavorite: (dishId: number) => boolean;
+}
+
 import { Heart, Plus } from 'lucide-react';
 import { formatCurrency } from '../../utils/formatCurrency';
 
-const DishCard = ({ dish, onViewDetails, addToCart, toggleFavorite, isFavorite }) => {
+const DishCard = ({ dish, onViewDetails, addToCart, toggleFavorite, isFavorite }: DishCardProps) => {
   const handleAddToCart = () => {
     addToCart(dish);
   };
 
-  const handleToggleFavorite = (e) => {
+  const handleToggleFavorite = (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     toggleFavorite(dish.id);
   };

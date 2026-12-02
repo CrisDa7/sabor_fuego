@@ -1,3 +1,4 @@
+import type { Dish, CategoryFilter as CategoryFilterType } from '../types/restaurant';
 import { useState, useMemo } from 'react';
 import CategoryFilter from '../components/menu/CategoryFilter';
 import MenuSearch from '../components/menu/MenuSearch';
@@ -8,9 +9,9 @@ import { useRestaurant } from '../hooks/useRestaurant';
 
 const Menu = () => {
   const { addToCart, toggleFavorite, isFavorite } = useRestaurant();
-  const [selectedCategory, setSelectedCategory] = useState('todos');
+  const [selectedCategory, setSelectedCategory] = useState<CategoryFilterType>('todos');
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedDish, setSelectedDish] = useState(null);
+  const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
 
   const filteredDishes = useMemo(() => {
     return dishes.filter((dish) => {
@@ -23,7 +24,7 @@ const Menu = () => {
     });
   }, [selectedCategory, searchTerm]);
 
-  const handleViewDetails = (dish) => {
+  const handleViewDetails = (dish: Dish) => {
     setSelectedDish(dish);
   };
 

@@ -1,7 +1,18 @@
+import type { Dish } from '../../types/restaurant';
+
+interface DishModalProps {
+  dish: Dish | null;
+  isOpen: boolean;
+  onClose: () => void;
+  addToCart: (dish: Dish) => void;
+  toggleFavorite: (dishId: number) => void;
+  isFavorite: (dishId: number) => boolean;
+}
+
 import { X, Heart, Plus } from 'lucide-react';
 import { formatCurrency } from '../../utils/formatCurrency';
 
-const DishModal = ({ dish, isOpen, onClose, addToCart, toggleFavorite, isFavorite }) => {
+const DishModal = ({ dish, isOpen, onClose, addToCart, toggleFavorite, isFavorite }: DishModalProps) => {
 
   if (!isOpen || !dish) return null;
 

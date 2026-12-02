@@ -1,3 +1,4 @@
+import type { Dish } from '../types/restaurant';
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingBag } from 'lucide-react';
 import { useRestaurant } from '../hooks/useRestaurant';
@@ -9,13 +10,13 @@ const Favorites = () => {
 
   const favoriteDishes = dishes.filter((dish) => favorites.includes(dish.id));
 
-  const isFavorite = (dishId) => favorites.includes(dishId);
+  const isFavorite = (dishId: number) => favorites.includes(dishId);
 
-  const handleAddToCart = (dish) => {
+  const handleAddToCart = (dish: Dish) => {
     addToCart(dish);
   };
 
-  const handleToggleFavorite = (dishId) => {
+  const handleToggleFavorite = (dishId: number) => {
     toggleFavorite(dishId);
   };
 
