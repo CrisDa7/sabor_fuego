@@ -18,18 +18,18 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-[#090909]/90 backdrop-blur-xl border-b border-white/5">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="sf-container">
         <div className="flex h-20 items-center justify-between">
           <Link
             to="/"
-            className="flex items-center gap-2 text-xl font-black tracking-tight text-white"
+            className="flex shrink-0 items-center gap-2 text-base sm:text-xl font-black tracking-tight text-white"
             onClick={closeMenu}
           >
             <Flame className="h-6 w-6 text-orange-500" />
             <span>Sabor & Fuego</span>
           </Link>
 
-          <div className="hidden md:flex md:items-center md:gap-10">
+          <div className="hidden lg:flex lg:items-center lg:gap-10">
             {navLinks.map((link) => (
               <NavLink
                 key={link.path}
@@ -47,9 +47,10 @@ const Navbar = () => {
             ))}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 sm:gap-4">
             <Link
               to="/favoritos"
+              onClick={closeMenu}
               className="relative p-2 text-gray-300 transition-colors hover:text-white"
               aria-label="Favoritos"
             >
@@ -58,6 +59,7 @@ const Navbar = () => {
 
             <Link
               to="/carrito"
+              onClick={closeMenu}
               className="relative p-2 text-gray-300 transition-colors hover:text-white"
               aria-label="Carrito de compras"
             >
@@ -71,7 +73,7 @@ const Navbar = () => {
 
             <button
               type="button"
-              className="md:hidden p-2 text-gray-300 hover:text-white"
+              className="lg:hidden p-2 text-gray-300 hover:text-white"
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={isOpen}
@@ -83,7 +85,7 @@ const Navbar = () => {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-[#090909] border-t border-white/10">
+        <div className="lg:hidden bg-[#090909] border-t border-white/10">
           <div className="px-4 py-4 space-y-3">
             {navLinks.map((link) => (
               <NavLink

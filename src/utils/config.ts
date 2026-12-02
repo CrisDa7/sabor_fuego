@@ -31,3 +31,10 @@ export const config: RestaurantConfig = {
     sunday: 'Dom: 12:00 - 21:00'
   }
 };
+
+
+export const developerConfig = {
+  name: 'CK Systems',
+  slogan: 'Ingeniería de software e innovación digital',
+  website: '',
+} as const;

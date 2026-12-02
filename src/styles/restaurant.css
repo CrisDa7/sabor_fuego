@@ -152,3 +152,36 @@
     animation: none;
   }
 }
+
+/* Shared form controls */
+
+.sf-label {
+  display: block;
+  margin-bottom: .6rem;
+  color: var(--sf-text);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.sf-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: .85rem 1rem;
+  border: 1px solid var(--sf-border);
+  border-radius: 10px;
+  background: var(--sf-background);
+  color: var(--sf-text);
+  font-size: .875rem;
+  transition: border-color .2s;
+}
+
+.sf-input::placeholder {
+  color: #737373;
+}
+
+.sf-input:focus {
+  border-color: var(--sf-primary);
+  outline: 1px solid var(--sf-primary);
+  outline-offset: 0;
+}

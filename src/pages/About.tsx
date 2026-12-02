@@ -1,138 +1,140 @@
-import { Flame, Target, Heart, Award } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Flame, Heart, Leaf, ChefHat, ArrowRight } from 'lucide-react';
 
-const About = () => {
+const values = [
+  {
+    icon: Flame,
+    title: 'Tradición',
+    description: 'El fuego como protagonista de nuestra propuesta gastronómica.',
+  },
+  {
+    icon: Heart,
+    title: 'Pasión',
+    description: 'El cuidado por los detalles en cada preparación.',
+  },
+  {
+    icon: Leaf,
+    title: 'Calidad',
+    description: 'Ingredientes seleccionados para disfrutar cada bocado.',
+  },
+  {
+    icon: ChefHat,
+    title: 'Creatividad',
+    description: 'Una combinación de sabores clásicos y nuevas experiencias.',
+  },
+];
+
+const image = `${import.meta.env.BASE_URL}images/hero/burger-double-transparent.webp`;
+
+export default function About() {
   return (
-    <div className="min-h-screen bg-[#111111] pt-20">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mb-12 text-center">
-          <Flame className="mx-auto h-16 w-16 text-orange-500" />
-          <h1 className="mt-4 text-4xl font-bold text-white md:text-5xl">
-            Nuestra Historia
+    <div className="min-h-screen bg-[#0b0b0b] pt-20">
+
+      <section className="sf-container grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
+
+        <div>
+          <span className="sf-eyebrow">
+            Nuestra esencia
+          </span>
+
+          <h1 className="sf-heading mt-5">
+            Pasión por el fuego.
+            <span className="block text-[#f58a25]">
+              Amor por el sabor.
+            </span>
           </h1>
-          <p className="mt-4 text-xl text-gray-400">
-            Una pasión por el fuego, un amor por el sabor
+
+          <p className="sf-description mt-6 max-w-xl">
+            Sabor & Fuego representa una propuesta gastronómica
+            inspirada en la cocina artesanal, las hamburguesas
+            y el auténtico sabor de la parrilla.
           </p>
+
+          <p className="sf-description mt-4 max-w-xl">
+            Nuestra filosofía es sencilla: disfrutar de una buena
+            comida, compartir momentos y descubrir sabores
+            que merecen repetirse.
+          </p>
+
+          <Link to="/menu" className="sf-button mt-8">
+            Descubre nuestra carta
+            <ArrowRight size={19} />
+          </Link>
         </div>
 
-        <div className="mx-auto max-w-3xl">
-          <section className="mb-16">
-            <h2 className="mb-4 text-2xl font-bold text-white">El Inicio</h2>
-            <div className="space-y-4 text-gray-300">
-              <p>
-                <em>(Contenido ficticio para demostración de portafolio)</em>
-              </p>
-              <p>
-                Sabor & Fuego nació en 2015 de la visión de chef Martín
-                Rodríguez, quien soñaba con crear un espacio donde la
-                tradición culinaria se encontrara con la innovación moderna.
-                Comenzamos como un pequeño food truck en las calles de la
-                ciudad, sirviendo hamburguesas artesanales que rápidamente
-                conquistaron los paladares locales.
-              </p>
-              <p>
-                Con el tiempo, nuestra dedicación a la calidad y el amor por
-                lo que hacemos nos permitió crecer. En 2018 abrimos nuestras
-                puertas en nuestra ubicación actual, transformándonos en el
-                restaurante que hoy conocen nuestros clientes.
-              </p>
-            </div>
-          </section>
+        <div className="flex min-h-[320px] items-center justify-center rounded-3xl border border-white/5 bg-[radial-gradient(ellipse_at_center,#f58a2520,transparent_70%)] p-8">
 
-          <section className="mb-16">
-            <h2 className="mb-4 text-2xl font-bold text-white">
-              Nuestra Filosofía
-            </h2>
-            <div className="space-y-4 text-gray-300">
-              <p>
-                Creemos que la comida es más que nutrición: es una experiencia
-                que conecta personas, crea memorias y celebra la vida. Cada
-                plato que sale de nuestra cocina es el resultado de horas de
-                dedicación, experimentación y perfeccionamiento.
-              </p>
-              <p>
-                Nuestro enfoque combina técnicas tradicionales de parrilla con
-                ingredientes frescos y locales. Trabajamos directamente con
-                productores que comparten nuestra visión de calidad y
-                sostenibilidad.
-              </p>
-            </div>
-          </section>
+          <img
+            src={image}
+            alt="Hamburguesa artesanal doble"
+            decoding="async"
+            className="w-full max-w-[420px] object-contain drop-shadow-2xl"
+          />
 
-          <section className="mb-16">
-            <h2 className="mb-4 text-2xl font-bold text-white">Misión y Valores</h2>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="rounded-lg bg-[#1A1A1A] p-6">
-                <Target className="mb-3 h-8 w-8 text-orange-500" />
-                <h3 className="mb-2 font-semibold text-white">Nuestra Misión</h3>
-                <p className="text-sm text-gray-400">
-                  Ofrecer una experiencia gastronómica excepcional que combine
-                  tradición e innovación, creando momentos memorables para cada
-                  cliente.
-                </p>
-              </div>
-
-              <div className="rounded-lg bg-[#1A1A1A] p-6">
-                <Heart className="mb-3 h-8 w-8 text-orange-500" />
-                <h3 className="mb-2 font-semibold text-white">Pasión</h3>
-                <p className="text-sm text-gray-400">
-                  Amamos lo que hacemos. Cada plato es preparado con el mismo
-                  cuidado y dedicación que pondríamos en nuestra propia mesa.
-                </p>
-              </div>
-
-              <div className="rounded-lg bg-[#1A1A1A] p-6">
-                <Award className="mb-3 h-8 w-8 text-orange-500" />
-                <h3 className="mb-2 font-semibold text-white">Calidad</h3>
-                <p className="text-sm text-gray-400">
-                  No comprometemos la calidad. Trabajamos con los mejores
-                  ingredientes y mantenemos estándares rigurosos en cada paso.
-                </p>
-              </div>
-
-              <div className="rounded-lg bg-[#1A1A1A] p-6">
-                <Flame className="mb-3 h-8 w-8 text-orange-500" />
-                <h3 className="mb-2 font-semibold text-white">Innovación</h3>
-                <p className="text-sm text-gray-400">
-                  Respetamos la tradición pero no temimos experimentar. Siempre
-                  buscamos nuevas formas de sorprender a nuestros clientes.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <section className="mb-16">
-            <h2 className="mb-4 text-2xl font-bold text-white">
-              Experiencia Culinaria
-            </h2>
-            <div className="space-y-4 text-gray-300">
-              <p>
-                Nuestro equipo está formado por chefs con más de 15 años de
-                experiencia en la industria gastronómica. Hemos trabajado en
-                restaurantes de alta cocina, hoteles de lujo y hemos aprendido
-                de maestros de diferentes partes del mundo.
-              </p>
-              <p>
-                Esta diversidad de experiencias nos permite crear un menú único
-                que fusiona lo mejor de múltiples tradiciones culinarias, todo
-                adaptado al paladar local y preparado con el fuego que nos
-                define.
-              </p>
-            </div>
-          </section>
-
-          <section className="rounded-lg bg-gradient-to-r from-orange-600/20 to-orange-500/20 p-8 text-center">
-            <p className="text-lg text-gray-300">
-              "El fuego transforma los ingredientes, pero la pasión transforma
-              la experiencia."
-            </p>
-            <p className="mt-2 font-semibold text-orange-500">
-              — Chef Martín Rodríguez, Fundador
-            </p>
-          </section>
         </div>
-      </div>
+
+      </section>
+
+      <section className="sf-section border-y border-white/5">
+        <div className="sf-container">
+
+          <header className="mb-12 max-w-2xl">
+            <span className="sf-eyebrow">
+              Lo que nos define
+            </span>
+
+            <h2 className="sf-heading mt-4">
+              Nuestra filosofía.
+            </h2>
+          </header>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+            {values.map(({ icon: Icon, title, description }) => (
+              <article key={title} className="sf-card p-7">
+
+                <Icon
+                  size={30}
+                  strokeWidth={1.5}
+                  className="text-[#f58a25]"
+                />
+
+                <h3 className="mt-6 text-xl font-bold">
+                  {title}
+                </h3>
+
+                <p className="sf-description mt-3 text-sm">
+                  {description}
+                </p>
+
+              </article>
+            ))}
+
+          </div>
+        </div>
+      </section>
+
+      <section className="sf-container py-16 text-center">
+
+        <Flame
+          size={40}
+          className="mx-auto mb-6 text-[#f58a25]"
+        />
+
+        <h2 className="mx-auto max-w-3xl text-2xl font-bold leading-relaxed md:text-4xl">
+          El fuego transforma los ingredientes.
+          <span className="block text-[#f58a25]">
+            La pasión transforma la experiencia.
+          </span>
+        </h2>
+
+        <Link to="/menu" className="sf-button mt-8">
+          Explorar menú
+          <ArrowRight size={18} />
+        </Link>
+
+      </section>
+
     </div>
   );
-};
-
-export default About;
+}
