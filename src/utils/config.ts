@@ -17,8 +17,8 @@ interface RestaurantConfig {
 
 export const config: RestaurantConfig = {
   whatsapp: {
-    number: '', // Dejar vacío para desactivar. Formato: '1234567890' (sin + ni espacios)
-    enabled: false // Cambiar a true cuando se configure un número real
+    number: '593994494004',
+    enabled: true
   },
   contact: {
     email: 'contacto@saborfuego.demo',

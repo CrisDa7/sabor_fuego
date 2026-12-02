@@ -14,7 +14,7 @@
 }
 
 .sf-container {
-  width: min(100% - 2.5rem, 1440px);
+  width: min(calc(100% - clamp(32px, 6vw, 96px)), 1320px);
   margin-inline: auto;
 }
 

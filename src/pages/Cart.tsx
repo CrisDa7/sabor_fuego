@@ -51,7 +51,7 @@ export default function Cart() {
   return (
     <div className="min-h-screen bg-[#0b0b0b] pt-20">
 
-      <header className="border-b border-white/5 py-14 md:py-20">
+      <header className="border-b border-white/5 py-8 md:py-12">
         <div className="sf-container">
 
           <span className="sf-eyebrow">
@@ -69,7 +69,7 @@ export default function Cart() {
         </div>
       </header>
 
-      <section className="sf-container py-12">
+      <section className="sf-container py-8">
 
         {cart.length === 0 ? (
           <div className="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 p-8 text-center">
@@ -121,12 +121,12 @@ export default function Cart() {
 
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3">
 
                 {cart.map((item) => (
                   <article
                     key={item.id}
-                    className="flex flex-wrap items-center gap-5 rounded-2xl border border-white/10 bg-[#151515] p-5"
+                    className="flex flex-wrap items-center gap-4 rounded-xl border border-white/10 bg-[#151515] p-4"
                   >
 
                     <img
@@ -134,7 +134,7 @@ export default function Cart() {
                       alt={item.name}
                       loading="lazy"
                       decoding="async"
-                      className="h-24 w-24 shrink-0 rounded-xl object-cover sm:h-28 sm:w-28"
+                      className="h-16 w-16 shrink-0 rounded-lg object-cover sm:h-20 sm:w-20"
                     />
 
                     <div className="min-w-[120px] flex-1">
@@ -269,7 +269,7 @@ export default function Cart() {
               </button>
 
               <p className="mt-4 text-center text-xs leading-relaxed text-neutral-500">
-                Sitio demostrativo. No se procesan pagos reales.
+                Demostración comercial de CK Systems. Los pedidos enviados son de prueba.
               </p>
 
             </aside>
