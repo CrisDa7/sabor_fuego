@@ -1,36 +1,58 @@
 import { Link } from 'react-router-dom';
-import { Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-const PromoSection = () => {
+const image = `${import.meta.env.BASE_URL}images/hero/burger-bbq-transparent.webp`;
+
+export default function PromoSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-orange-600 to-orange-500 py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
-          <div className="flex-1">
-            <div className="flex items-center justify-center gap-2 md:justify-start">
-              <Sparkles className="h-6 w-6 text-black" />
-              <span className="text-sm font-semibold uppercase tracking-wider text-black">
-                Promoción especial
-              </span>
-            </div>
-            <h2 className="mt-4 text-3xl font-bold text-black md:text-4xl">
-              20% de descuento en tu primera orden
-            </h2>
-            <p className="mt-3 text-lg text-black/80">
-              Usa el código PRIMERA20 al realizar tu pedido
-            </p>
-          </div>
+    <section className="sf-section">
+      <div className="sf-container">
+        <div className="relative isolate overflow-hidden rounded-3xl border border-[#f58a25]/20 bg-[#15110e]">
 
-          <Link
-            to="/menu"
-            className="inline-flex items-center justify-center rounded-full bg-black px-8 py-4 font-semibold text-white transition-colors hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 focus:ring-offset-orange-500"
-          >
-            Pedir ahora
-          </Link>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_right,#f58a2520,transparent_65%)]"
+          />
+
+          <div className="relative grid items-center gap-8 px-8 py-12 md:grid-cols-2 md:px-16 md:py-16">
+
+            <div>
+              <span className="sf-eyebrow">
+                El sabor que mereces
+              </span>
+
+              <h2 className="sf-heading mt-5">
+                Hoy es un buen día
+                <span className="block text-[#f58a25]">
+                  para darte un gusto.
+                </span>
+              </h2>
+
+              <p className="sf-description mt-5 max-w-md">
+                Descubre nuestras hamburguesas artesanales,
+                combinaciones irresistibles y todo el sabor
+                que nos caracteriza.
+              </p>
+
+              <Link to="/menu" className="sf-button mt-8">
+                Explorar nuestro menú
+                <ArrowRight size={19} />
+              </Link>
+            </div>
+
+            <div className="flex items-center justify-center">
+              <img
+                src={image}
+                alt="Hamburguesa artesanal BBQ"
+                loading="lazy"
+                decoding="async"
+                className="w-full max-w-[380px] object-contain drop-shadow-2xl"
+              />
+            </div>
+
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default PromoSection;
+}

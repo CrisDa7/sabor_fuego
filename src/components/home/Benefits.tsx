@@ -1,61 +1,76 @@
-import { Clock, ChefHat, Heart, Truck } from 'lucide-react';
+import { Flame, ChefHat, Leaf, Heart } from 'lucide-react';
 
 const benefits = [
   {
-    icon: Clock,
-    title: 'Entrega Rápida',
-    description: 'Tu pedido arrives caliente en menos de 45 minutos'
+    icon: Flame,
+    title: 'El auténtico sabor',
+    description: 'Preparaciones que combinan tradición y pasión por la parrilla.',
   },
   {
     icon: ChefHat,
-    title: 'Chefs Profesionales',
-    description: 'Equipo culinario con más de 15 años de experiencia'
+    title: 'Cocina artesanal',
+    description: 'Cada plato preparado con dedicación y atención al detalle.',
+  },
+  {
+    icon: Leaf,
+    title: 'Ingredientes frescos',
+    description: 'Una selección de ingredientes que realzan cada sabor.',
   },
   {
     icon: Heart,
-    title: 'Ingredientes Frescos',
-    description: 'Productos locales de la más alta calidad'
+    title: 'Hecho con pasión',
+    description: 'Una experiencia gastronómica para disfrutar y compartir.',
   },
-  {
-    icon: Truck,
-    title: 'Envío Gratis',
-    description: 'En pedidos superiores a $30'
-  }
 ];
 
-const Benefits = () => {
+export default function Benefits() {
   return (
-    <section className="bg-[#111111] py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <h2 className="text-3xl font-bold text-white md:text-4xl">
-            ¿Por qué elegirnos?
-          </h2>
-          <p className="mt-4 text-gray-400">
-            La mejor experiencia gastronómica garantizada
-          </p>
-        </div>
+    <section className="sf-section border-y border-white/5">
+      <div className="sf-container">
+        <header className="mx-auto mb-14 max-w-2xl text-center">
+          <span className="sf-eyebrow">
+            Nuestra esencia
+          </span>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((benefit, index) => {
-            const Icon = benefit.icon;
-            return (
-              <div
-                key={index}
-                className="flex flex-col items-center text-center"
-              >
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-orange-500/10">
-                  <Icon className="h-8 w-8 text-orange-500" />
-                </div>
-                <h3 className="mt-4 font-semibold text-white">{benefit.title}</h3>
-                <p className="mt-2 text-sm text-gray-400">{benefit.description}</p>
+          <h2 className="sf-heading mt-4">
+            Más que una comida,
+            <span className="block text-[#f58a25]">
+              una experiencia.
+            </span>
+          </h2>
+
+          <p className="sf-description mt-5">
+            Cuidamos cada detalle para que disfrutes
+            el verdadero placer del buen comer.
+          </p>
+        </header>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {benefits.map(({ icon: Icon, title, description }) => (
+            <article
+              key={title}
+              className="sf-card group p-8"
+            >
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[#f58a25]/20 bg-[#f58a25]/10">
+                <Icon
+                  size={27}
+                  strokeWidth={1.6}
+                  className="text-[#f58a25]"
+                  aria-hidden="true"
+                />
               </div>
-            );
-          })}
+
+              <h3 className="mt-7 text-lg font-bold text-white">
+                {title}
+              </h3>
+
+              <p className="sf-description mt-3 text-sm">
+                {description}
+              </p>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default Benefits;
+}

@@ -1,0 +1,154 @@
+:root {
+  --sf-background: #0b0b0b;
+  --sf-surface: #151515;
+  --sf-border: #292929;
+  --sf-primary: #f58a25;
+  --sf-primary-hover: #ffa34d;
+  --sf-text: #f5f5f5;
+  --sf-muted: #a3a3a3;
+}
+
+.sf-section {
+  background: var(--sf-background);
+  padding-block: clamp(4rem, 7vw, 7rem);
+}
+
+.sf-container {
+  width: min(100% - 2.5rem, 1440px);
+  margin-inline: auto;
+}
+
+.sf-eyebrow {
+  color: var(--sf-primary);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.sf-heading {
+  color: var(--sf-text);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+
+.sf-description {
+  color: var(--sf-muted);
+  line-height: 1.7;
+}
+
+.sf-card {
+  background: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color .25s, transform .25s;
+}
+
+@media (hover: hover) {
+  .sf-card:hover {
+    border-color: #f58a2566;
+    transform: translateY(-4px);
+  }
+}
+
+.sf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 46px;
+  padding: .75rem 1.5rem;
+  border-radius: 10px;
+  background: var(--sf-primary);
+  color: #111;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.sf-button:hover {
+  background: var(--sf-primary-hover);
+}
+
+.sf-button-outline {
+  background: transparent;
+  border: 1px solid var(--sf-border);
+  color: var(--sf-text);
+}
+
+.sf-button-outline:hover {
+  border-color: var(--sf-primary);
+  background: transparent;
+  color: var(--sf-primary);
+}
+
+.sf-button:focus-visible {
+  outline: 2px solid var(--sf-primary);
+  outline-offset: 4px;
+}
+
+.sf-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-card,
+  .sf-button {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Product detail dialog */
+
+.sf-product-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(920px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border: 1px solid var(--sf-border);
+  border-radius: 24px;
+  background: var(--sf-surface);
+  color: var(--sf-text);
+  box-shadow: 0 30px 100px rgb(0 0 0 / 60%);
+}
+
+.sf-product-dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+  backdrop-filter: blur(8px);
+}
+
+.sf-product-dialog[open] {
+  animation: sf-dialog-enter .25s ease-out;
+}
+
+@keyframes sf-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 767px) {
+  .sf-product-dialog {
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-product-dialog[open] {
+    animation: none;
+  }
+}

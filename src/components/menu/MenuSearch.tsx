@@ -1,24 +1,43 @@
+import { Search, X } from 'lucide-react';
+
 interface MenuSearchProps {
   searchTerm: string;
   onSearch: (value: string) => void;
 }
 
-import { Search } from 'lucide-react';
-
-const MenuSearch = ({ searchTerm, onSearch }: MenuSearchProps) => {
+export default function MenuSearch({
+  searchTerm,
+  onSearch,
+}: MenuSearchProps) {
   return (
-    <div className="relative">
-      <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+    <div className="relative w-full max-w-lg">
+
+      <Search
+        size={20}
+        aria-hidden="true"
+        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#f58a25]"
+      />
+
       <input
         type="text"
-        placeholder="Buscar platos..."
         value={searchTerm}
-        onChange={(e) => onSearch(e.target.value)}
-        className="w-full rounded-lg bg-[#1A1A1A] py-3 pl-10 pr-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500"
+        onChange={(event) => onSearch(event.target.value)}
+        placeholder="¿Qué te apetece hoy?"
         aria-label="Buscar platos"
+        className="h-14 w-full rounded-xl border border-white/10 bg-[#151515] pl-12 pr-12 text-sm text-white outline-none transition-colors placeholder:text-neutral-500 focus:border-[#f58a25]"
       />
+
+      {searchTerm && (
+        <button
+          type="button"
+          onClick={() => onSearch('')}
+          aria-label="Limpiar búsqueda"
+          className="absolute right-2 top-1/2 grid h-10 w-10 -translate-y-1/2 cursor-pointer place-items-center text-neutral-400 hover:text-white"
+        >
+          <X size={19} />
+        </button>
+      )}
+
     </div>
   );
-};
-
-export default MenuSearch;
+}

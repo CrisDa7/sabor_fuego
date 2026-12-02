@@ -1,4 +1,8 @@
+import { useEffect, useRef } from 'react';
+import { X, Heart, ShoppingBag } from 'lucide-react';
 import type { Dish } from '../../types/restaurant';
+import { categories } from '../../data/dishes';
+import { formatCurrency } from '../../utils/formatCurrency';
 
 interface DishModalProps {
   dish: Dish | null;
@@ -9,96 +13,151 @@ interface DishModalProps {
   isFavorite: (dishId: number) => boolean;
 }
 
-import { X, Heart, Plus } from 'lucide-react';
-import { formatCurrency } from '../../utils/formatCurrency';
+export default function DishModal({
+  dish,
+  isOpen,
+  onClose,
+  addToCart,
+  toggleFavorite,
+  isFavorite,
+}: DishModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-const DishModal = ({ dish, isOpen, onClose, addToCart, toggleFavorite, isFavorite }: DishModalProps) => {
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (!dialog || !isOpen || !dish) return;
+
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen, dish]);
 
   if (!isOpen || !dish) return null;
 
-  const handleAddToCart = () => {
-    addToCart(dish);
-    onClose();
-  };
+  const favorite = isFavorite(dish.id);
 
-  const handleToggleFavorite = () => {
-    toggleFavorite(dish.id);
-  };
+  const category = categories.find(
+    (item) => item.id === dish.category
+  );
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="sf-product-dialog"
       aria-labelledby="dish-modal-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
     >
-      <div className="relative max-w-2xl w-full overflow-hidden rounded-lg bg-[#1A1A1A] shadow-2xl">
+      <div className="relative grid md:grid-cols-2">
+
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black focus:outline-none focus:ring-2 focus:ring-orange-500"
-          aria-label="Cerrar modal"
+          aria-label="Cerrar detalles"
+          className="absolute right-4 top-4 z-10 grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-white/15 bg-black/70 text-white backdrop-blur-md hover:bg-black"
         >
-          <X className="h-6 w-6" />
+          <X size={22} />
         </button>
 
-        <div className="relative aspect-video overflow-hidden">
+        <div className="relative min-h-[240px] overflow-hidden md:min-h-[460px]">
           <img
             src={dish.image}
             alt={dish.name}
-            className="h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"
           />
         </div>
 
-        <div className="p-6">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <h2
-                id="dish-modal-title"
-                className="text-2xl font-bold text-white"
-              >
-                {dish.name}
-              </h2>
-              <p className="mt-2 text-3xl font-bold text-orange-500">
-                {formatCurrency(dish.price)}
-              </p>
-            </div>
+        <div className="flex flex-col justify-center p-7 md:p-10">
+
+          <span className="sf-eyebrow">
+            {category?.name ?? 'Nuestra carta'}
+          </span>
+
+          <h2
+            id="dish-modal-title"
+            className="mt-4 text-3xl font-extrabold leading-tight text-white md:text-4xl"
+          >
+            {dish.name}
+          </h2>
+
+          <p className="sf-description mt-5">
+            {dish.description}
+          </p>
+
+          <div className="my-7 h-px bg-white/10" />
+
+          <span className="text-sm text-neutral-400">
+            Precio por unidad
+          </span>
+
+          <p className="mt-2 text-4xl font-extrabold text-[#f58a25]">
+            {formatCurrency(dish.price)}
+          </p>
+
+          <div className="mt-8 flex gap-3">
+
             <button
               type="button"
-              onClick={handleToggleFavorite}
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-[#111111] text-white transition-colors hover:bg-[#252525] focus:outline-none focus:ring-2 focus:ring-orange-500"
-              aria-label={isFavorite(dish.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'}
-              aria-pressed={isFavorite(dish.id)}
+              onClick={() => {
+                addToCart(dish);
+                onClose();
+              }}
+              className="sf-button flex-1"
             >
-              <Heart
-                className={`h-6 w-6 ${isFavorite(dish.id) ? 'fill-orange-500 text-orange-500' : ''}`}
-              />
-            </button>
-          </div>
-
-          <p className="mt-4 text-gray-300">{dish.description}</p>
-
-          <div className="mt-6 flex gap-4">
-            <button
-              type="button"
-              onClick={handleAddToCart}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-orange-500 px-6 py-3 font-semibold text-black transition-colors hover:bg-orange-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
-            >
-              <Plus className="h-5 w-5" />
+              <ShoppingBag size={19} />
               Agregar al carrito
             </button>
+
             <button
               type="button"
-              onClick={onClose}
-              className="rounded-full border-2 border-gray-600 px-6 py-3 font-semibold text-white transition-colors hover:border-white focus:outline-none focus:ring-2 focus:ring-white"
+              onClick={() => toggleFavorite(dish.id)}
+              aria-label={favorite
+                ? 'Quitar de favoritos'
+                : 'Agregar a favoritos'}
+              aria-pressed={favorite}
+              className="sf-button sf-button-outline !px-4"
             >
-              Cerrar
+              <Heart
+                size={22}
+                className={favorite
+                  ? 'fill-[#f58a25] text-[#f58a25]'
+                  : ''}
+              />
             </button>
+
           </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="mt-5 cursor-pointer text-center text-sm text-neutral-400 hover:text-white"
+          >
+            Continuar explorando
+          </button>
+
         </div>
       </div>
-    </div>
+    </dialog>
   );
-};
-
-export default DishModal;
+}

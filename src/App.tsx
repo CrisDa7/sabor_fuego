@@ -1,3 +1,4 @@
+import './styles/restaurant.css';
 import { lazy, Suspense } from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import { RestaurantProvider } from './context/RestaurantProvider';

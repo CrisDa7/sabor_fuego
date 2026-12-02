@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Star } from 'lucide-react';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { dishes } from '../../data/dishes';
 import { formatCurrency } from '../../utils/formatCurrency';
 
@@ -7,64 +7,73 @@ const FeaturedDishes = () => {
   const featuredDishes = dishes.slice(0, 4);
 
   return (
-    <section className="bg-[#1A1A1A] py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <h2 className="text-3xl font-bold text-white md:text-4xl">
-            Platos Destacados
-          </h2>
-          <p className="mt-4 text-gray-400">
-            Nuestros favoritos del mes, preparados con amor
-          </p>
-        </div>
+    <section className="sf-section">
+      <div className="sf-container">
+        <header className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <span className="sf-eyebrow">
+              Directo de nuestra cocina
+            </span>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <h2 className="sf-heading mt-4">
+              Sabores que <span className="text-[#f58a25]">enamoran.</span>
+            </h2>
+
+            <p className="sf-description mt-4 max-w-xl">
+              Descubre nuestra selección de platos artesanales,
+              preparados con pasión y los mejores ingredientes.
+            </p>
+          </div>
+
+          <Link to="/menu" className="sf-button sf-button-outline self-start">
+            Explorar menú
+            <ArrowRight size={18} />
+          </Link>
+        </header>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {featuredDishes.map((dish) => (
-            <div
-              key={dish.id}
-              className="group overflow-hidden rounded-lg bg-[#111111] shadow-lg transition-transform hover:scale-105"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden">
+            <article key={dish.id} className="sf-card group flex flex-col">
+              <div className="relative aspect-[5/4] overflow-hidden">
                 <img
                   src={dish.image}
                   alt={dish.name}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                 />
-                <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold text-black">
-                  <Star className="h-3 w-3 fill-current" />
-                  Popular
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
               </div>
 
-              <div className="p-4">
-                <h3 className="font-semibold text-white">{dish.name}</h3>
-                <p className="mt-2 line-clamp-2 text-sm text-gray-400">
+              <div className="flex flex-1 flex-col p-6">
+                <span className="sf-eyebrow">
+                  Selección de la casa
+                </span>
+
+                <h3 className="mt-3 text-xl font-bold text-white">
+                  {dish.name}
+                </h3>
+
+                <p className="sf-description mt-3 line-clamp-2 text-sm">
                   {dish.description}
                 </p>
-                <div className="mt-4 flex items-center justify-between">
-                  <span className="text-lg font-bold text-orange-500">
+
+                <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+                  <span className="text-2xl font-bold text-[#f58a25]">
                     {formatCurrency(dish.price)}
                   </span>
+
                   <Link
                     to="/menu"
-                    className="text-sm font-medium text-white transition-colors hover:text-orange-500"
+                    aria-label={`Ver ${dish.name} en el menú`}
+                    className="sf-button sf-button-outline !p-3"
                   >
-                    Ver más →
+                    <ArrowUpRight size={20} />
                   </Link>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <Link
-            to="/menu"
-            className="inline-flex items-center justify-center rounded-full border-2 border-orange-500 px-8 py-3 font-semibold text-orange-500 transition-colors hover:bg-orange-500 hover:text-black focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 focus:ring-offset-[#1A1A1A]"
-          >
-            Ver menú completo
-          </Link>
         </div>
       </div>
     </section>

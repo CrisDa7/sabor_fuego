@@ -1,32 +1,39 @@
-import type { CategoryFilter as CategoryFilterType } from '../../types/restaurant';
+import type {
+  CategoryFilter as CategoryFilterType,
+} from '../../types/restaurant';
+
+import { categories } from '../../data/dishes';
 
 interface CategoryFilterProps {
   selectedCategory: CategoryFilterType;
   onSelectCategory: (category: CategoryFilterType) => void;
 }
 
-import { categories } from '../../data/dishes';
-
-const CategoryFilter = ({ selectedCategory, onSelectCategory }: CategoryFilterProps) => {
+export default function CategoryFilter({
+  selectedCategory,
+  onSelectCategory,
+}: CategoryFilterProps) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div
+      className="flex flex-wrap gap-3"
+      role="group"
+      aria-label="Categorías del menú"
+    >
       {categories.map((category) => (
         <button
           key={category.id}
           type="button"
           onClick={() => onSelectCategory(category.id)}
-          className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-            selectedCategory === category.id
-              ? 'bg-orange-500 text-black'
-              : 'bg-[#1A1A1A] text-gray-300 hover:bg-[#252525] hover:text-white'
-          }`}
           aria-pressed={selectedCategory === category.id}
+          className={`min-h-11 cursor-pointer rounded-xl border px-5 py-3 text-sm font-semibold transition-colors ${
+            selectedCategory === category.id
+              ? 'border-[#f58a25] bg-[#f58a25] text-black'
+              : 'border-white/10 bg-[#151515] text-neutral-400 hover:border-[#f58a25]/50 hover:text-white'
+          }`}
         >
           {category.name}
         </button>
       ))}
     </div>
   );
-};
-
-export default CategoryFilter;
+}
