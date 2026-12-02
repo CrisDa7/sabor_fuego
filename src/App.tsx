@@ -1,14 +1,15 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import { RestaurantProvider } from './context/RestaurantProvider';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
-import Menu from './pages/Menu';
-import About from './pages/About';
-import Cart from './pages/Cart';
-import Favorites from './pages/Favorites';
-import Contact from './pages/Contact';
-import NotFound from './pages/NotFound';
+const Menu = lazy(() => import('./pages/Menu'));
+const About = lazy(() => import('./pages/About'));
+const Cart = lazy(() => import('./pages/Cart'));
+const Favorites = lazy(() => import('./pages/Favorites'));
+const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 function App() {
   return (
@@ -17,7 +18,25 @@ function App() {
         <div className="flex min-h-screen flex-col bg-[#111111]">
           <Navbar />
           <main className="flex-1">
-            <Routes>
+            <Suspense
+              fallback={
+                <div
+                  role="status"
+                  className="flex min-h-[60vh] items-center justify-center"
+                >
+                  <div className="flex flex-col items-center gap-4">
+                    <div
+                      aria-hidden="true"
+                      className="h-10 w-10 animate-spin rounded-full border-4 border-orange-500/20 border-t-orange-500"
+                    />
+                    <span className="text-sm text-gray-400">
+                      Cargando...
+                    </span>
+                  </div>
+                </div>
+              }
+            >
+              <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/menu" element={<Menu />} />
               <Route path="/nosotros" element={<About />} />
@@ -26,6 +45,7 @@ function App() {
               <Route path="/contacto" element={<Contact />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
           </main>
           <Footer />
         </div>
